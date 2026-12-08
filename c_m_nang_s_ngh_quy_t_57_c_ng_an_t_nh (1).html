@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm nang số Nghị quyết 57-NQ/TW - Công an tỉnh</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải thư viện tạo mã QRCode -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Tải Font Inter từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        candRed: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        },
+                        candGold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER / THANH ĐIỀU HƯỚNG CHÍNH ==================== -->
+    <header class="bg-gradient-to-r from-candRed-900 via-candRed-800 to-candRed-900 text-white shadow-lg sticky top-0 z-40 border-b-4 border-candGold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3 gap-3">
+                <!-- Logo Công an hiệu & Tiêu đề -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('overview')">
+                    <div class="w-16 h-12 sm:w-20 sm:h-16 shrink-0 flex items-center justify-center">
+                        <!-- Sử dụng trực tiếp ảnh Công an hiệu chuẩn tách nền (không tự vẽ lại) -->
+                        <img
+                            id="headerEmblemImg"
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Vietnam_People's_Public_Security_Vector_Version.svg"
+                            alt="Công an hiệu Công an nhân dân Việt Nam"
+                            class="w-full h-full object-contain drop-shadow-md select-none"
+                            onerror="handleEmblemError(this)"
+                        >
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-candGold-400">Công an tỉnh • Chuyển đổi số</span>
+                        </div>
+                        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white truncate">
+                            CẨM NANG SỐ NGHỊ QUYẾT 57-NQ/TW
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Các nút chức năng bên phải -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <!-- Nút tạo mã QR Cẩm nang -->
+                    <button onclick="openQrModal('main')" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition border border-white/15" title="Mã QR truy cập nhanh">
+                        <svg class="w-4 h-4 text-candGold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm12 3h.01M15 15h3v3h-3v-3zm3 3h3v3h-3v-3zm-3 3h.01M21 15h.01"/>
+                        </svg>
+                        <span class="hidden sm:inline">Mã QR</span>
+                    </button>
+
+                    <!-- Nút Quản trị / Đăng xuất -->
+                    <button id="authBtn" onclick="handleAuthClick()" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-candGold-500 hover:bg-candGold-600 text-slate-950 text-xs sm:text-sm font-bold transition shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <span id="authBtnText">Quản trị</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh Tabs Điều hướng -->
+            <nav class="flex items-center gap-1 overflow-x-auto pb-0 -mb-px no-scrollbar">
+                <button data-tab="overview" onclick="switchTab('overview')" class="tab-btn whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    Tổng quan
+                </button>
+                <button data-tab="documents" onclick="switchTab('documents')" class="tab-btn whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    Tài liệu & Chỉ đạo TW
+                </button>
+                <button data-tab="tasks" onclick="switchTab('tasks')" class="tab-btn whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    Danh sách Nhiệm vụ
+                </button>
+                <button id="adminTabBtn" data-tab="admin" onclick="switchTab('admin')" class="tab-btn hidden whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                    Quản trị & Tải lên
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Banner thông báo chế độ Quản trị (hiện khi đã đăng nhập Admin) -->
+        <div id="adminBanner" class="hidden mb-6 bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-amber-900 text-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-200 text-amber-800 font-bold">✓</span>
+                <span>Bạn đang đăng nhập với quyền <strong>Cán bộ quản trị (Admin)</strong>. Bạn có thể tải tài liệu mới, cập nhật nhiệm vụ và quản lý dữ liệu.</span>
+            </div>
+            <button onclick="switchTab('admin')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+                + Thêm tài liệu / nhiệm vụ
+            </button>
+        </div>
+
+        <!-- ==================== TAB 1: TỔNG QUAN ==================== -->
+        <section id="tab-overview" class="space-y-6">
+            <!-- Hero Banner & Tìm kiếm nhanh -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-candRed-50 text-candRed-800 text-xs font-bold uppercase tracking-wide mb-3 border border-candRed-100">
+                        Cổng tra cứu điện tử dùng chung
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">
+                        Triển khai Nghị quyết số 57-NQ/TW trong Công an tỉnh
+                    </h2>
+                    <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                        Kho lưu trữ tập trung văn bản chỉ đạo của Trung ương, Bộ Công an, Kế hoạch của Công an tỉnh và tiến độ các nhiệm vụ đột phá về khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số.
+                    </p>
+                    <!-- Thanh tìm kiếm nhanh -->
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <div class="relative flex-1">
+                            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <input id="quickSearchInput" type="text" placeholder="Nhập số hiệu, tên văn bản hoặc nội dung nhiệm vụ cần tra cứu..." class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-candRed-600 focus:border-candRed-600 outline-none text-sm bg-slate-50 focus:bg-white transition">
+                        </div>
+                        <button onclick="executeQuickSearch()" class="px-6 py-3 rounded-xl bg-candRed-800 hover:bg-candRed-900 text-white font-semibold text-sm transition shadow-sm shrink-0">
+                            Tra cứu ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thẻ thống kê nhanh -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm cursor-pointer hover:border-candRed-300 transition" onclick="switchTab('documents')">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-500 uppercase">Tổng tài liệu</span>
+                        <span class="w-9 h-9 rounded-xl bg-red-50 text-candRed-700 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </span>
+                    </div>
+                    <p id="statTotalDocs" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
+                    <p class="text-xs text-slate-500 mt-1">Văn bản chỉ đạo & hướng dẫn</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm cursor-pointer hover:border-blue-300 transition" onclick="switchTab('tasks')">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-500 uppercase">Tổng nhiệm vụ</span>
+                        <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                        </span>
+                    </div>
+                    <p id="statTotalTasks" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
+                    <p class="text-xs text-slate-500 mt-1">Nhiệm vụ được giao</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm cursor-pointer hover:border-emerald-300 transition" onclick="filterTasksFromOverview('Hoàn thành')">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-500 uppercase">Đã hoàn thành</span>
+                        <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                    </div>
+                    <p id="statDoneTasks" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0</p>
+                    <p id="statDonePercent" class="text-xs text-emerald-700 font-medium mt-1">0% tổng tiến độ</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm cursor-pointer hover:border-amber-300 transition" onclick="filterTasksFromOverview('Đang thực hiện')">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-500 uppercase">Đang triển khai</span>
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                    </div>
+                    <p id="statInProgressTasks" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0</p>
+                    <p class="text-xs text-slate-500 mt-1">Theo dõi sát tiến độ</p>
+                </div>
+            </div>
+
+            <!-- 2 Cột: Văn bản mới nhất & Nhiệm vụ trọng tâm -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Văn bản mới nhất -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-2 h-5 rounded-full bg-candRed-700"></span>
+                            Văn bản chỉ đạo mới cập nhật
+                        </h3>
+                        <button onclick="switchTab('documents')" class="text-xs font-semibold text-candRed-700 hover:underline">Xem tất cả →</button>
+                    </div>
+                    <div id="overviewDocsList" class="space-y-3"></div>
+                </div>
+
+                <!-- Nhiệm vụ trọng tâm -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-2 h-5 rounded-full bg-candGold-500"></span>
+                            Nhiệm vụ trọng tâm cần lưu ý
+                        </h3>
+                        <button onclick="switchTab('tasks')" class="text-xs font-semibold text-candRed-700 hover:underline">Xem tất cả →</button>
+                    </div>
+                    <div id="overviewTasksList" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: TÀI LIỆU & CHỈ ĐẠO TW ==================== -->
+        <section id="tab-documents" class="hidden space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900">Kho Tài liệu & Văn bản chỉ đạo</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Tra cứu văn bản Trung ương, Bộ Công an, Công an tỉnh và tài liệu hướng dẫn.</p>
+                </div>
+                <div class="relative w-full md:w-80">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input id="docSearchInput" type="text" oninput="renderDocuments()" placeholder="Tìm theo số hiệu, tên văn bản..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 focus:border-candRed-600 outline-none">
+                </div>
+            </div>
+
+            <!-- Bộ lọc danh mục -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="setDocCategory('Tất cả')" data-cat="Tất cả" class="doc-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap">Tất cả</button>
+                <button onclick="setDocCategory('Chỉ đạo Trung ương')" data-cat="Chỉ đạo Trung ương" class="doc-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap">Chỉ đạo Trung ương</button>
+                <button onclick="setDocCategory('Bộ Công an')" data-cat="Bộ Công an" class="doc-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap">Bộ Công an</button>
+                <button onclick="setDocCategory('Công an tỉnh')" data-cat="Công an tỉnh" class="doc-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap">Công an tỉnh</button>
+                <button onclick="setDocCategory('Hướng dẫn')" data-cat="Hướng dẫn" class="doc-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap">Tài liệu hướng dẫn</button>
+            </div>
+
+            <!-- Danh sách tài liệu -->
+            <div id="documentsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== TAB 3: DANH SÁCH NHIỆM VỤ ==================== -->
+        <section id="tab-tasks" class="hidden space-y-5">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900">Danh sách Nhiệm vụ triển khai Nghị quyết 57</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Theo dõi đơn vị chủ trì, mốc thời gian và tiến độ thực hiện của Công an các đơn vị, địa phương.</p>
+                    </div>
+                </div>
+
+                <!-- Bộ lọc nhiệm vụ -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input id="taskSearchInput" type="text" oninput="renderTasks()" placeholder="Tìm nội dung nhiệm vụ, đơn vị..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                    </div>
+                    <select id="taskStatusFilter" onchange="renderTasks()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-candRed-600 outline-none">
+                        <option value="Tất cả">Tất cả trạng thái</option>
+                        <option value="Hoàn thành">Đã hoàn thành</option>
+                        <option value="Đang thực hiện">Đang thực hiện</option>
+                        <option value="Sắp đến hạn">Sắp đến hạn / Cần đôn đốc</option>
+                    </select>
+                    <select id="taskUnitFilter" onchange="renderTasks()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-candRed-600 outline-none">
+                        <option value="Tất cả">Tất cả đơn vị chủ trì</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Danh sách nhiệm vụ dạng bảng (Desktop) & thẻ (Mobile) -->
+            <div id="tasksContainer" class="space-y-3"></div>
+        </section>
+
+        <!-- ==================== TAB 4: QUẢN TRỊ & TẢI TÀI LIỆU LÊN ==================== -->
+        <section id="tab-admin" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Form Tải tài liệu mới lên trang -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-slate-100">
+                        <div class="w-9 h-9 rounded-xl bg-candRed-50 text-candRed-700 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">Tải tài liệu mới lên Cẩm nang</h3>
+                            <p class="text-xs text-slate-500">Hỗ trợ tải tệp PDF, Word, Excel, hình ảnh từ máy tính</p>
+                        </div>
+                    </div>
+
+                    <form id="uploadDocForm" onsubmit="handleAddDocument(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Số hiệu văn bản *</label>
+                                <input id="docNumber" type="text" required placeholder="VD: 125/KH-CAT-PV01" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Ngày ban hành *</label>
+                                <input id="docDate" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tên văn bản / Tài liệu *</label>
+                            <input id="docTitle" type="text" required placeholder="VD: Kế hoạch triển khai chuyển đổi số năm 2026..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Chuyên mục *</label>
+                                <select id="docCategory" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-candRed-600 outline-none">
+                                    <option value="Chỉ đạo Trung ương">Chỉ đạo Trung ương</option>
+                                    <option value="Bộ Công an">Bộ Công an</option>
+                                    <option value="Công an tỉnh" selected>Công an tỉnh</option>
+                                    <option value="Hướng dẫn">Hướng dẫn</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Cơ quan ban hành *</label>
+                                <input id="docIssuer" type="text" required placeholder="VD: Công an tỉnh" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Trích yếu / Nội dung tóm tắt *</label>
+                            <textarea id="docSummary" rows="3" required placeholder="Nhập tóm tắt nội dung chính của văn bản để CBCS dễ tra cứu..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none"></textarea>
+                        </div>
+
+                        <!-- Khu vực chọn tệp tải lên -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tệp đính kèm (PDF, Word, Ảnh...)</label>
+                            <label for="docFileInput" class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-slate-50 hover:bg-slate-100 transition px-4 text-center">
+                                <svg class="w-7 h-7 text-slate-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                                <span id="fileNameDisplay" class="text-xs font-medium text-slate-600">Bấm để chọn tệp từ thiết bị (PDF, DOCX, XLSX, PNG, JPG)</span>
+                                <input id="docFileInput" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.txt" class="hidden" onchange="updateFileNameDisplay(this)">
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-candRed-800 hover:bg-candRed-900 text-white font-bold text-sm transition shadow-sm">
+                            Đăng tải tài liệu lên Cẩm nang
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Form Thêm nhiệm vụ mới -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-slate-100">
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">Giao nhiệm vụ mới (Nghị quyết 57)</h3>
+                            <p class="text-xs text-slate-500">Cập nhật danh sách nhiệm vụ để các đơn vị theo dõi thực hiện</p>
+                        </div>
+                    </div>
+
+                    <form id="addTaskForm" onsubmit="handleAddTask(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Mã nhiệm vụ *</label>
+                                <input id="taskCode" type="text" required placeholder="VD: NV-07" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Thời hạn hoàn thành *</label>
+                                <input id="taskDeadline" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nội dung nhiệm vụ *</label>
+                            <textarea id="taskTitle" rows="3" required placeholder="Mô tả rõ đầu việc, sản phẩm đầu ra cần đạt..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Đơn vị chủ trì *</label>
+                                <input id="taskLeadUnit" type="text" required placeholder="VD: Phòng Tham mưu (PV01)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Đơn vị phối hợp</label>
+                                <input id="taskSupportUnit" type="text" placeholder="VD: Công an các xã, phường" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Trạng thái</label>
+                                <select id="taskStatus" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-candRed-600 outline-none">
+                                    <option value="Đang thực hiện">Đang thực hiện</option>
+                                    <option value="Sắp đến hạn">Sắp đến hạn</option>
+                                    <option value="Hoàn thành">Hoàn thành</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tiến độ hoàn thành (%)</label>
+                                <input id="taskProgress" type="number" min="0" max="100" value="25" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition shadow-sm">
+                            Thêm vào Danh sách Nhiệm vụ
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Khối tùy chỉnh ảnh Công an hiệu từ máy tính (tự động bỏ nền trắng) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-12 rounded-xl bg-candRed-900 p-1.5 flex items-center justify-center shrink-0">
+                            <img
+                                id="adminEmblemPreview"
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Vietnam_People's_Public_Security_Vector_Version.svg"
+                                alt="Xem trước Công an hiệu"
+                                class="w-full h-full object-contain"
+                                onerror="handleEmblemError(this)"
+                            >
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">Ảnh Công an hiệu hiển thị ở góc trái</h3>
+                            <p class="text-xs text-slate-500">Mặc định dùng bản chuẩn tách nền. Nếu muốn dùng đúng tệp ảnh từ máy tính của bạn, hệ thống sẽ tự động loại bỏ nền trắng.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <label for="emblemFileInput" class="px-4 py-2 rounded-xl bg-candRed-800 hover:bg-candRed-900 text-white text-xs sm:text-sm font-bold cursor-pointer transition">
+                            Chọn ảnh từ máy (tự bỏ nền trắng)
+                            <input id="emblemFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="handleEmblemUpload(this)">
+                        </label>
+                        <button type="button" onclick="resetEmblemToDefault()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                            Về bản mặc định
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 mt-10 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p class="font-medium text-slate-700">© Cẩm nang số Nghị quyết số 57-NQ/TW – Công an tỉnh</p>
+            <p>Lưu ý: Chỉ đăng tải tài liệu không chứa bí mật nhà nước trên môi trường Internet.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: ĐĂNG NHẬP QUẢN TRỊ ==================== -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-extrabold text-slate-900">Đăng nhập Cán bộ Quản trị</h3>
+                <button onclick="closeModal('loginModal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Đăng nhập để tải tài liệu mới, cập nhật danh sách nhiệm vụ và quản lý kho dữ liệu.</p>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-4 text-xs text-blue-800">
+                <strong>Tài khoản dùng thử:</strong> Tên đăng nhập <code class="font-bold">admin</code> • Mật khẩu <code class="font-bold">123456</code>
+            </div>
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tên đăng nhập</label>
+                    <input id="loginUsername" type="text" value="admin" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu</label>
+                    <input id="loginPassword" type="password" value="123456" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-candRed-600 outline-none">
+                </div>
+                <p id="loginError" class="hidden text-xs text-red-600 font-medium">Sai tên đăng nhập hoặc mật khẩu!</p>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeModal('loginModal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">Hủy</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-candRed-800 hover:bg-candRed-900 text-white font-bold text-sm">Đăng nhập</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: XEM CHI TIẾT TÀI LIỆU ==================== -->
+    <div id="docDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200 bg-slate-50">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="modalDocNumber" class="px-2.5 py-0.5 rounded-md bg-candRed-100 text-candRed-800 text-xs font-bold"></span>
+                        <span id="modalDocCategory" class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-700 text-xs font-semibold"></span>
+                    </div>
+                    <h3 id="modalDocTitle" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug"></h3>
+                </div>
+                <button onclick="closeModal('docDetailModal')" class="p-2 rounded-lg text-slate-400 hover:bg-slate-200 hover:text-slate-700 shrink-0">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 flex-1">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+                    <div>
+                        <span class="text-slate-500 block">Cơ quan ban hành</span>
+                        <strong id="modalDocIssuer" class="text-slate-800"></strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">Ngày ban hành</span>
+                        <strong id="modalDocDate" class="text-slate-800"></strong>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="text-slate-500 block">Tệp đính kèm</span>
+                        <strong id="modalDocFileName" class="text-candRed-700 break-all"></strong>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nội dung trích yếu & Chỉ đạo chính</h4>
+                    <p id="modalDocSummary" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-white p-4 rounded-xl border border-slate-200"></p>
+                </div>
+
+                <!-- Khu vực xem trước tệp thật nếu người dùng vừa tải lên -->
+                <div id="modalFilePreviewContainer" class="hidden">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Xem trước tệp đính kèm</h4>
+                    <div id="modalFilePreviewBody" class="rounded-xl border border-slate-200 overflow-hidden bg-slate-100"></div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+                <button id="modalDocQrBtn" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm12 3h.01M15 15h3v3h-3v-3zm3 3h3v3h-3v-3z"/></svg>
+                    Mã QR tài liệu này
+                </button>
+                <div class="flex items-center gap-2">
+                    <a id="modalDocDownloadBtn" href="#" download class="px-4 py-2 rounded-xl bg-candRed-800 hover:bg-candRed-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Tải tệp về
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: MÃ QR & CHIA SẺ ĐƯỜNG DẪN ==================== -->
+    <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-candRed-800 bg-candRed-50 px-2.5 py-1 rounded-full">Quét mã để tra cứu</span>
+                <button onclick="closeModal('qrModal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+            </div>
+            <h3 id="qrModalTitle" class="text-base font-extrabold text-slate-900 mb-1">Cẩm nang số Nghị quyết 57</h3>
+            <p class="text-xs text-slate-500 mb-4">Các đơn vị, CBCS dùng camera điện thoại hoặc Zalo quét mã bên dưới để mở trực tiếp.</p>
+
+            <!-- Vùng hiển thị QR Code -->
+            <div class="inline-flex p-4 bg-white rounded-2xl border-2 border-candRed-800 shadow-md mb-4">
+                <div id="qrcodeContainer" class="flex items-center justify-center"></div>
+            </div>
+
+            <!-- Đường dẫn chia sẻ -->
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 mb-4">
+                <input id="qrUrlInput" type="text" readonly class="bg-transparent text-xs text-slate-600 px-2 flex-1 outline-none truncate">
+                <button onclick="copyShareUrl()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shrink-0">
+                    Sao chép
+                </button>
+            </div>
+
+            <button onclick="downloadQrImage()" class="w-full py-2.5 rounded-xl bg-candRed-800 hover:bg-candRed-900 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Tải ảnh mã QR (PNG) để in ấn
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: XÁC NHẬN XÓA (THAY THẾ CONFIRM) ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+            <h3 class="text-base font-extrabold text-slate-900 mb-2">Xác nhận thao tác</h3>
+            <p id="confirmMessage" class="text-sm text-slate-600 mb-5"></p>
+            <div class="flex gap-2">
+                <button onclick="closeModal('confirmModal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">Hủy</button>
+                <button id="confirmActionBtn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm">Xác nhận xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== THÔNG BÁO TOAST ==================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ==================== MÃ JAVASCRIPT XỬ LÝ LOGIC ==================== -->
+    <script>
+        // ==========================================
+        // 1. DỮ LIỆU MẪU KHỞI TẠO (IN-MEMORY STATE)
+        // ==========================================
+        let isAdmin = false;
+        let currentTab = 'overview';
+        let currentDocCategory = 'Tất cả';
+
+        // Danh sách tài liệu mẫu về Nghị quyết 57-NQ/TW
+        let documents = [
+            {
+                id: 'doc-1',
+                number: '57-NQ/TW',
+                title: 'Nghị quyết của Bộ Chính trị về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia',
+                category: 'Chỉ đạo Trung ương',
+                issuer: 'Bộ Chính trị',
+                date: '2024-12-22',
+                fileName: 'Nghi_quyet_57_NQ_TW.pdf',
+                fileType: 'PDF',
+                fileUrl: null,
+                summary: 'Xác định phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia là đột phá quan trọng hàng đầu, là động lực chính để phát triển nhanh lực lượng sản xuất hiện đại, hoàn thiện quan hệ sản xuất, đổi mới phương thức quản trị quốc gia, đưa đất nước phát triển bứt phá, giàu mạnh trong kỷ nguyên mới.'
+            },
+            {
+                id: 'doc-2',
+                number: '03/NQ-CP',
+                title: 'Chương trình hành động của Chính phủ thực hiện Nghị quyết số 57-NQ/TW của Bộ Chính trị',
+                category: 'Chỉ đạo Trung ương',
+                issuer: 'Chính phủ',
+                date: '2025-01-09',
+                fileName: 'Nghi_quyet_03_CP_Chuong_trinh_hanh_dong.pdf',
+                fileType: 'PDF',
+                fileUrl: null,
+                summary: 'Cụ thể hóa 7 nhóm nhiệm vụ và giải pháp trọng tâm của Nghị quyết 57-NQ/TW; giao chỉ tiêu cụ thể cho các Bộ, ngành, địa phương về hạ tầng số, dữ liệu quốc gia, nhân lực công nghệ cao và cải cách thủ tục hành chính trên môi trường điện tử.'
+            },
+            {
+                id: 'doc-3',
+                number: '45/KH-BCA',
+                title: 'Kế hoạch của Bộ Công an triển khai thực hiện Nghị quyết số 57-NQ/TW trong lực lượng Công an nhân dân',
+                category: 'Bộ Công an',
+                issuer: 'Bộ Công an',
+                date: '2025-02-15',
+                fileName: 'Ke_hoach_BCA_trien_khai_NQ57.pdf',
+                fileType: 'PDF',
+                fileUrl: null,
+                summary: 'Phát huy vai trò gương mẫu, đi đầu của lực lượng CAND trong chuyển đổi số quốc gia; đẩy mạnh triển khai Đề án 06/CP, xây dựng Trung tâm dữ liệu quốc gia, ứng dụng trí tuệ nhân tạo (AI) trong công tác bảo đảm ANTT và giải quyết dịch vụ công trực tuyến.'
+            },
+            {
+                id: 'doc-4',
+                number: '88/KH-CAT-PV01',
+                title: 'Kế hoạch hành động của Công an tỉnh triển khai Nghị quyết số 57-NQ/TW giai đoạn 2025 – 2026',
+                category: 'Công an tỉnh',
+                issuer: 'Công an tỉnh',
+                date: '2025-03-05',
+                fileName: 'KH_88_CAT_trien_khai_NQ57.pdf',
+                fileType: 'PDF',
+                fileUrl: null,
+                summary: 'Phân công cụ thể nhiệm vụ, sản phẩm đầu ra và mốc thời gian cho từng Phòng nghiệp vụ và Công an cấp xã; đặt mục tiêu 100% hồ sơ thủ tục hành chính đủ điều kiện được tiếp nhận trực tuyến và số hóa kết quả giải quyết.'
+            },
+            {
+                id: 'doc-5',
+                number: '12/HD-PV01',
+                title: 'Tài liệu hướng dẫn số hóa hồ sơ nghiệp vụ và bảo đảm an toàn thông tin khi khai thác dữ liệu số',
+                category: 'Hướng dẫn',
+                issuer: 'Phòng Tham mưu (PV01)',
+                date: '2025-04-10',
+                fileName: 'Huong_dan_so_hoa_va_ATTT.docx',
+                fileType: 'DOCX',
+                fileUrl: null,
+                summary: 'Quy trình chuẩn hóa quét tài liệu (OCR), đặt tên tệp tin, phân loại mức độ bảo mật và hướng dẫn sử dụng chữ ký số chuyên dùng trong gửi, nhận văn bản điện tử nội bộ.'
+            }
+        ];
+
+        // Danh sách nhiệm vụ mẫu
+        let tasks = [
+            {
+                id: 'task-1',
+                code: 'NV-01',
+                title: 'Tổ chức quán triệt, tuyên truyền nội dung Nghị quyết 57-NQ/TW và Kế hoạch của Bộ Công an đến 100% CBCS',
+                leadUnit: 'Phòng Công tác chính trị (PX03)',
+                supportUnit: 'Công an các đơn vị, địa phương',
+                deadline: '2025-03-30',
+                status: 'Hoàn thành',
+                progress: 100
+            },
+            {
+                id: 'task-2',
+                code: 'NV-02',
+                title: 'Xây dựng và đưa vào vận hành Cẩm nang số Nghị quyết 57-NQ/TW phục vụ tra cứu nhanh qua mã QR',
+                leadUnit: 'Phòng Tham mưu (PV01)',
+                supportUnit: 'Phòng PA05, PX03',
+                deadline: '2025-05-15',
+                status: 'Hoàn thành',
+                progress: 100
+            },
+            {
+                id: 'task-3',
+                code: 'NV-03',
+                title: 'Rà soát, làm sạch dữ liệu dân cư và đẩy mạnh cấp tài khoản định danh điện tử mức độ 2, tích hợp giấy tờ trên VNeID',
+                leadUnit: 'Phòng CS QLHC về TTXH (PC06)',
+                supportUnit: 'Công an các xã, phường',
+                deadline: '2026-06-30',
+                status: 'Đang thực hiện',
+                progress: 75
+            },
+            {
+                id: 'task-4',
+                code: 'NV-04',
+                title: 'Kiểm tra, đánh giá an ninh mạng, an toàn thông tin cho toàn bộ hệ thống cơ sở dữ liệu và phần mềm dùng chung của Công an tỉnh',
+                leadUnit: 'Phòng An ninh mạng (PA05)',
+                supportUnit: 'Phòng Tham mưu (PV01)',
+                deadline: '2026-05-20',
+                status: 'Sắp đến hạn',
+                progress: 60
+            },
+            {
+                id: 'task-5',
+                code: 'NV-05',
+                title: 'Tổ chức tập huấn kỹ năng số, ứng dụng trợ lý ảo AI hỗ trợ công tác tham mưu, tổng hợp báo cáo cho cán bộ chiến sĩ',
+                leadUnit: 'Phòng Tổ chức cán bộ (PX01)',
+                supportUnit: 'Phòng Tham mưu (PV01)',
+                deadline: '2026-08-15',
+                status: 'Đang thực hiện',
+                progress: 40
+            }
+        ];
+
+        // ==========================================
+        // 2. KHỞI TẠO ỨNG DỤNG & ĐIỀU HƯỚNG TAB
+        // ==========================================
+        const DEFAULT_EMBLEM_SVG_URL = "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Vietnam_People's_Public_Security_Vector_Version.svg";
+        const FALLBACK_EMBLEM_PNG_URL = "https://commons.wikimedia.org/wiki/Special:FilePath/Vietnam_People's_Public_Security_Emblem.png";
+        const EMBLEM_STORAGE_KEY = 'cand_nq57_custom_emblem';
+
+        window.onload = function () {
+            // Khôi phục ảnh Công an hiệu đã tải lên (nếu có)
+            loadSavedEmblem();
+
+            // Đặt ngày mặc định cho form tải lên
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('docDate').value = today;
+            document.getElementById('taskDeadline').value = today;
+
+            // Render toàn bộ giao diện ban đầu
+            updateAllViews();
+            switchTab('overview');
+
+            // Kiểm tra nếu truy cập từ mã QR chứa ID tài liệu cụ thể (#doc=doc-1)
+            checkUrlHashForDocument();
+        };
+
+        // Dự phòng nếu ảnh SVG chính chưa tải được thì chuyển sang ảnh PNG chuẩn
+        function handleEmblemError(imgEl) {
+            if (!imgEl.dataset.fallbackStep) {
+                imgEl.dataset.fallbackStep = '1';
+                imgEl.src = FALLBACK_EMBLEM_PNG_URL;
+            } else if (imgEl.dataset.fallbackStep === '1') {
+                imgEl.dataset.fallbackStep = '2';
+                imgEl.src = 'https://placehold.co/160x128/991b1b/fbbf24?text=CAND';
+            }
+        }
+
+        function setEmblemSource(src) {
+            const headerImg = document.getElementById('headerEmblemImg');
+            const previewImg = document.getElementById('adminEmblemPreview');
+            if (headerImg) {
+                delete headerImg.dataset.fallbackStep;
+                headerImg.src = src;
+            }
+            if (previewImg) {
+                delete previewImg.dataset.fallbackStep;
+                previewImg.src = src;
+            }
+        }
+
+        function loadSavedEmblem() {
+            try {
+                const saved = localStorage.getItem(EMBLEM_STORAGE_KEY);
+                if (saved) {
+                    setEmblemSource(saved);
+                }
+            } catch (err) {
+                // Bỏ qua nếu trình duyệt chặn localStorage
+            }
+        }
+
+        // Tải ảnh Công an hiệu từ máy và tự động tách nền trắng (flood-fill từ 4 cạnh để không làm mất chi tiết bên trong)
+        function handleEmblemUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+                const img = new Image();
+                img.onload = function () {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        const maxDim = 512;
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (w > maxDim || h > maxDim) {
+                            const ratio = Math.min(maxDim / w, maxDim / h);
+                            w = Math.round(w * ratio);
+                            h = Math.round(h * ratio);
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+
+                        // Loại bỏ nền trắng ngoài viền bằng thuật toán loang (BFS) từ các mép ảnh
+                        const imageData = ctx.getImageData(0, 0, w, h);
+                        const data = imageData.data;
+                        const visited = new Uint8Array(w * h);
+                        const queue = [];
+
+                        const isNearWhite = (idx) => {
+                            const r = data[idx];
+                            const g = data[idx + 1];
+                            const b = data[idx + 2];
+                            const a = data[idx + 3];
+                            return a > 0 && r > 235 && g > 235 && b > 235;
+                        };
+
+                        for (let x = 0; x < w; x++) {
+                            queue.push(x, (h - 1) * w + x);
+                        }
+                        for (let y = 1; y < h - 1; y++) {
+                            queue.push(y * w, y * w + (w - 1));
+                        }
+
+                        let head = 0;
+                        while (head < queue.length) {
+                            const pos = queue[head++];
+                            if (visited[pos]) continue;
+                            const pixelIdx = pos * 4;
+                            if (!isNearWhite(pixelIdx)) continue;
+
+                            visited[pos] = 1;
+                            data[pixelIdx + 3] = 0; // Làm trong suốt nền trắng
+
+                            const x = pos % w;
+                            const y = (pos - x) / w;
+                            if (x > 0 && !visited[pos - 1]) queue.push(pos - 1);
+                            if (x < w - 1 && !visited[pos + 1]) queue.push(pos + 1);
+                            if (y > 0 && !visited[pos - w]) queue.push(pos - w);
+                            if (y < h - 1 && !visited[pos + w]) queue.push(pos + w);
+                        }
+
+                        ctx.putImageData(imageData, 0, 0);
+                        const transparentPng = canvas.toDataURL('image/png');
+                        setEmblemSource(transparentPng);
+                        try {
+                            localStorage.setItem(EMBLEM_STORAGE_KEY, transparentPng);
+                        } catch (storageErr) {
+                            // Bỏ qua nếu vượt dung lượng lưu tạm
+                        }
+                        showToast('Đã cập nhật Công an hiệu và tự động tách nền trắng!', 'success');
+                    } catch (err) {
+                        setEmblemSource(evt.target.result);
+                        showToast('Đã cập nhật ảnh Công an hiệu!', 'success');
+                    }
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+            input.value = '';
+        }
+
+        function resetEmblemToDefault() {
+            try {
+                localStorage.removeItem(EMBLEM_STORAGE_KEY);
+            } catch (err) {}
+            setEmblemSource(DEFAULT_EMBLEM_SVG_URL);
+            showToast('Đã khôi phục Công an hiệu bản chuẩn mặc định.', 'info');
+        }
+
+        function checkUrlHashForDocument() {
+            const hash = window.location.hash;
+            if (hash && hash.startsWith('#doc=')) {
+                const docId = hash.replace('#doc=', '');
+                const exists = documents.find(d => d.id === docId);
+                if (exists) {
+                    switchTab('documents');
+                    openDocDetail(docId);
+                }
+            }
+        }
+
+        function switchTab(tabName) {
+            // Nếu cố vào tab admin khi chưa đăng nhập
+            if (tabName === 'admin' && !isAdmin) {
+                openModal('loginModal');
+                return;
+            }
+
+            currentTab = tabName;
+            const sections = ['overview', 'documents', 'tasks', 'admin'];
+            sections.forEach(sec => {
+                const el = document.getElementById(`tab-${sec}`);
+                if (el) el.classList.toggle('hidden', sec !== tabName);
+            });
+
+            // Cập nhật trạng thái nút tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                if (isActive) {
+                    btn.classList.add('border-candGold-400', 'text-candGold-400', 'bg-white/10');
+                    btn.classList.remove('border-transparent', 'text-red-100', 'hover:text-white');
+                } else {
+                    btn.classList.remove('border-candGold-400', 'text-candGold-400', 'bg-white/10');
+                    btn.classList.add('border-transparent', 'text-red-100', 'hover:text-white');
+                }
+            });
+        }
+
+        function updateAllViews() {
+            renderOverview();
+            renderDocuments();
+            populateUnitFilter();
+            renderTasks();
+        }
+
+        // ==========================================
+        // 3. RENDER TAB TỔNG QUAN
+        // ==========================================
+        function renderOverview() {
+            const totalDocs = documents.length;
+            const totalTasks = tasks.length;
+            const doneTasks = tasks.filter(t => t.status === 'Hoàn thành').length;
+            const inProgressTasks = tasks.filter(t => t.status !== 'Hoàn thành').length;
+            const donePercent = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+            document.getElementById('statTotalDocs').textContent = totalDocs;
+            document.getElementById('statTotalTasks').textContent = totalTasks;
+            document.getElementById('statDoneTasks').textContent = doneTasks;
+            document.getElementById('statDonePercent').textContent = `${donePercent}% tổng nhiệm vụ`;
+            document.getElementById('statInProgressTasks').textContent = inProgressTasks;
+
+            // Hiển thị 3 văn bản mới nhất
+            const recentDocs = [...documents].slice(0, 3);
+            document.getElementById('overviewDocsList').innerHTML = recentDocs.map(doc => `
+                <div onclick="openDocDetail('${doc.id}')" class="p-3.5 rounded-xl border border-slate-200 hover:border-candRed-300 hover:bg-red-50/30 cursor-pointer transition">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="px-2 py-0.5 rounded bg-candRed-50 text-candRed-800 text-[11px] font-bold">${escapeHtml(doc.number)}</span>
+                        <span class="text-[11px] text-slate-400">${formatDate(doc.date)}</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-slate-800 line-clamp-2 leading-snug">${escapeHtml(doc.title)}</h4>
+                    <p class="text-xs text-slate-500 mt-1">${escapeHtml(doc.issuer)} • <span class="text-candRed-700 font-medium">${escapeHtml(doc.category)}</span></p>
+                </div>
+            `).join('');
+
+            // Hiển thị 3 nhiệm vụ ưu tiên (chưa hoàn thành lên trước)
+            const priorityTasks = [...tasks].sort((a, b) => (a.status === 'Hoàn thành' ? 1 : -1)).slice(0, 3);
+            document.getElementById('overviewTasksList').innerHTML = priorityTasks.map(task => `
+                <div onclick="switchTab('tasks')" class="p-3.5 rounded-xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50/30 cursor-pointer transition">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-extrabold text-slate-700">${escapeHtml(task.code)} • ${escapeHtml(task.leadUnit)}</span>
+                        ${getStatusBadge(task.status)}
+                    </div>
+                    <p class="text-sm text-slate-700 line-clamp-2 mb-2">${escapeHtml(task.title)}</p>
+                    <div class="flex items-center gap-2">
+                        <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full ${task.progress === 100 ? 'bg-emerald-500' : 'bg-candRed-700'} rounded-full" style="width: ${task.progress}%"></div>
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-600">${task.progress}%</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function executeQuickSearch() {
+            const keyword = document.getElementById('quickSearchInput').value.trim();
+            document.getElementById('docSearchInput').value = keyword;
+            switchTab('documents');
+            renderDocuments();
+        }
+
+        function filterTasksFromOverview(status) {
+            document.getElementById('taskStatusFilter').value = status;
+            switchTab('tasks');
+            renderTasks();
+        }
+
+        // ==========================================
+        // 4. RENDER TAB TÀI LIỆU & TRA CỨU
+        // ==========================================
+        function setDocCategory(category) {
+            currentDocCategory = category;
+            renderDocuments();
+        }
+
+        function renderDocuments() {
+            // Cập nhật giao diện nút bộ lọc danh mục
+            document.querySelectorAll('.doc-cat-btn').forEach(btn => {
+                const active = btn.dataset.cat === currentDocCategory;
+                if (active) {
+                    btn.className = 'doc-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap bg-candRed-800 text-white shadow-sm';
+                } else {
+                    btn.className = 'doc-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+                }
+            });
+
+            const keyword = (document.getElementById('docSearchInput').value || '').toLowerCase().trim();
+            const filtered = documents.filter(doc => {
+                const matchCat = currentDocCategory === 'Tất cả' || doc.category === currentDocCategory;
+                const matchKey = !keyword ||
+                    doc.title.toLowerCase().includes(keyword) ||
+                    doc.number.toLowerCase().includes(keyword) ||
+                    doc.summary.toLowerCase().includes(keyword) ||
+                    doc.issuer.toLowerCase().includes(keyword);
+                return matchCat && matchKey;
+            });
+
+            const grid = document.getElementById('documentsGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+                        <p class="text-slate-500 text-sm font-medium">Không tìm thấy tài liệu nào phù hợp với từ khóa của bạn.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(doc => `
+                <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2.5">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md bg-candRed-50 text-candRed-800 text-xs font-extrabold border border-candRed-100">${escapeHtml(doc.number)}</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHtml(doc.category)}</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold shrink-0">${escapeHtml(doc.fileType)}</span>
+                        </div>
+
+                        <h3 onclick="openDocDetail('${doc.id}')" class="text-base font-bold text-slate-900 hover:text-candRed-800 cursor-pointer leading-snug mb-2">
+                            ${escapeHtml(doc.title)}
+                        </h3>
+
+                        <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-4">
+                            ${escapeHtml(doc.summary)}
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-xs text-slate-500">
+                            <span class="font-semibold text-slate-700">${escapeHtml(doc.issuer)}</span> • ${formatDate(doc.date)}
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="openQrModal('doc', '${doc.id}')" class="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition" title="Tạo mã QR riêng cho tài liệu này">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm12 3h.01M15 15h3v3h-3v-3zm3 3h3v3h-3v-3z"/></svg>
+                            </button>
+                            <button onclick="openDocDetail('${doc.id}')" class="px-3 py-1.5 rounded-lg bg-candRed-800 hover:bg-candRed-900 text-white text-xs font-semibold transition">
+                                Xem tài liệu
+                            </button>
+                            ${isAdmin ? `
+                            <button onclick="confirmDelete('doc', '${doc.id}')" class="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition" title="Xóa tài liệu">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>` : ''}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Mở cửa sổ xem chi tiết tài liệu
+        function openDocDetail(docId) {
+            const doc = documents.find(d => d.id === docId);
+            if (!doc) return;
+
+            document.getElementById('modalDocNumber').textContent = doc.number;
+            document.getElementById('modalDocCategory').textContent = doc.category;
+            document.getElementById('modalDocTitle').textContent = doc.title;
+            document.getElementById('modalDocIssuer').textContent = doc.issuer;
+            document.getElementById('modalDocDate').textContent = formatDate(doc.date);
+            document.getElementById('modalDocFileName').textContent = doc.fileName;
+            document.getElementById('modalDocSummary').textContent = doc.summary;
+
+            // Nút QR trong modal
+            document.getElementById('modalDocQrBtn').onclick = () => {
+                closeModal('docDetailModal');
+                openQrModal('doc', doc.id);
+            };
+
+            // Xử lý nút tải xuống & xem trước tệp thật
+            const downloadBtn = document.getElementById('modalDocDownloadBtn');
+            const previewContainer = document.getElementById('modalFilePreviewContainer');
+            const previewBody = document.getElementById('modalFilePreviewBody');
+
+            if (doc.fileUrl) {
+                downloadBtn.href = doc.fileUrl;
+                downloadBtn.download = doc.fileName;
+                downloadBtn.onclick = null;
+
+                // Nếu là PDF hoặc ảnh, hiển thị xem trước trực tiếp
+                if (doc.fileType === 'PDF') {
+                    previewContainer.classList.remove('hidden');
+                    previewBody.innerHTML = `<iframe src="${doc.fileUrl}" class="w-full h-72 border-0"></iframe>`;
+                } else if (['PNG', 'JPG', 'JPEG'].includes(doc.fileType)) {
+                    previewContainer.classList.remove('hidden');
+                    previewBody.innerHTML = `<img src="${doc.fileUrl}" alt="${escapeHtml(doc.title)}" class="max-h-80 mx-auto object-contain">`;
+                } else {
+                    previewContainer.classList.add('hidden');
+                }
+            } else {
+                // Với tài liệu mẫu chưa có file nhị phân, tạo file tóm tắt .txt để tải thử
+                const blob = new Blob([`SỐ HIỆU: ${doc.number}\nTÊN VĂN BẢN: ${doc.title}\nCƠ QUAN BAN HÀNH: ${doc.issuer}\nNGÀY BAN HÀNH: ${doc.date}\n\nNỘI DUNG TRÍCH YẾU:\n${doc.summary}`], { type: 'text/plain;charset=utf-8' });
+                downloadBtn.href = URL.createObjectURL(blob);
+                downloadBtn.download = doc.fileName.replace(/\.[^/.]+$/, "") + "_tom_tat.txt";
+                previewContainer.classList.add('hidden');
+            }
+
+            openModal('docDetailModal');
+        }
+
+        // ==========================================
+        // 5. RENDER TAB DANH SÁCH NHIỆM VỤ
+        // ==========================================
+        function populateUnitFilter() {
+            const select = document.getElementById('taskUnitFilter');
+            const currentVal = select.value;
+            const units = [...new Set(tasks.map(t => t.leadUnit))];
+            select.innerHTML = `<option value="Tất cả">Tất cả đơn vị chủ trì</option>` +
+                units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
+            if (units.includes(currentVal)) select.value = currentVal;
+        }
+
+        function renderTasks() {
+            const keyword = (document.getElementById('taskSearchInput').value || '').toLowerCase().trim();
+            const statusFilter = document.getElementById('taskStatusFilter').value;
+            const unitFilter = document.getElementById('taskUnitFilter').value;
+
+            const filtered = tasks.filter(t => {
+                const matchStatus = statusFilter === 'Tất cả' || t.status === statusFilter;
+                const matchUnit = unitFilter === 'Tất cả' || t.leadUnit === unitFilter;
+                const matchKey = !keyword ||
+                    t.title.toLowerCase().includes(keyword) ||
+                    t.code.toLowerCase().includes(keyword) ||
+                    t.leadUnit.toLowerCase().includes(keyword) ||
+                    (t.supportUnit && t.supportUnit.toLowerCase().includes(keyword));
+                return matchStatus && matchUnit && matchKey;
+            });
+
+            const container = document.getElementById('tasksContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+                        <p class="text-slate-500 text-sm font-medium">Không có nhiệm vụ nào phù hợp với bộ lọc.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(task => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 hover:border-slate-300 transition">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">${escapeHtml(task.code)}</span>
+                                ${getStatusBadge(task.status)}
+                                <span class="text-xs text-slate-500 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                    Hạn: <strong class="text-slate-700">${formatDate(task.deadline)}</strong>
+                                </span>
+                            </div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${escapeHtml(task.title)}</h3>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 pt-1">
+                                <span><strong>Chủ trì:</strong> <span class="text-candRed-800 font-semibold">${escapeHtml(task.leadUnit)}</span></span>
+                                ${task.supportUnit ? `<span><strong>Phối hợp:</strong> ${escapeHtml(task.supportUnit)}</span>` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Cột tiến độ & Nút quản trị -->
+                        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 lg:w-52 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                            <div class="w-full">
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-500 font-medium">Tiến độ</span>
+                                    <span class="font-extrabold text-slate-800">${task.progress}%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="h-full ${task.progress === 100 ? 'bg-emerald-500' : task.status === 'Sắp đến hạn' ? 'bg-amber-500' : 'bg-candRed-700'} rounded-full transition-all" style="width: ${task.progress}%"></div>
+                                </div>
+                            </div>
+
+                            ${isAdmin ? `
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="toggleTaskDone('${task.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold ${task.status === 'Hoàn thành' ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-emerald-600 text-white hover:bg-emerald-700'} transition">
+                                    ${task.status === 'Hoàn thành' ? 'Mở lại' : '✓ Hoàn thành'}
+                                </button>
+                                <button onclick="confirmDelete('task', '${task.id}')" class="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition" title="Xóa nhiệm vụ">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 6. PHÂN HỆ QUẢN TRỊ (ĐĂNG NHẬP, THÊM, XÓA)
+        // ==========================================
+        function handleAuthClick() {
+            if (isAdmin) {
+                isAdmin = false;
+                updateAuthUI();
+                if (currentTab === 'admin') switchTab('overview');
+                showToast('Đã đăng xuất khỏi chế độ Quản trị.', 'info');
+            } else {
+                openModal('loginModal');
+            }
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUsername').value.trim();
+            const pass = document.getElementById('loginPassword').value.trim();
+            const errEl = document.getElementById('loginError');
+
+            if (user === 'admin' && pass === '123456') {
+                isAdmin = true;
+                errEl.classList.add('hidden');
+                closeModal('loginModal');
+                updateAuthUI();
+                switchTab('admin');
+                showToast('Đăng nhập quản trị thành công!', 'success');
+            } else {
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        function updateAuthUI() {
+            const authBtnText = document.getElementById('authBtnText');
+            const adminTabBtn = document.getElementById('adminTabBtn');
+            const adminBanner = document.getElementById('adminBanner');
+
+            if (isAdmin) {
+                authBtnText.textContent = 'Đăng xuất';
+                adminTabBtn.classList.remove('hidden');
+                adminBanner.classList.remove('hidden');
+            } else {
+                authBtnText.textContent = 'Quản trị';
+                adminTabBtn.classList.add('hidden');
+                adminBanner.classList.add('hidden');
+            }
+            updateAllViews();
+        }
+
+        function updateFileNameDisplay(input) {
+            const display = document.getElementById('fileNameDisplay');
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                display.innerHTML = `<span class="text-candRed-800 font-bold">Đã chọn: ${escapeHtml(file.name)}</span> (${sizeMB} MB)`;
+            } else {
+                display.textContent = 'Bấm để chọn tệp từ thiết bị (PDF, DOCX, XLSX, PNG, JPG)';
+            }
+        }
+
+        function handleAddDocument(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('docFileInput');
+            const file = fileInput.files[0];
+
+            let fileName = 'Van_ban_dinh_kem.pdf';
+            let fileType = 'PDF';
+            let fileUrl = null;
+
+            if (file) {
+                fileName = file.name;
+                const ext = file.name.split('.').pop().toUpperCase();
+                fileType = ext || 'FILE';
+                fileUrl = URL.createObjectURL(file);
+            }
+
+            const newDoc = {
+                id: 'doc-' + Date.now(),
+                number: document.getElementById('docNumber').value.trim(),
+                title: document.getElementById('docTitle').value.trim(),
+                category: document.getElementById('docCategory').value,
+                issuer: document.getElementById('docIssuer').value.trim(),
+                date: document.getElementById('docDate').value,
+                summary: document.getElementById('docSummary').value.trim(),
+                fileName,
+                fileType,
+                fileUrl
+            };
+
+            documents.unshift(newDoc);
+            document.getElementById('uploadDocForm').reset();
+            document.getElementById('docDate').value = new Date().toISOString().split('T')[0];
+            updateFileNameDisplay(fileInput);
+
+            updateAllViews();
+            showToast('Đã đăng tải tài liệu mới lên Cẩm nang số!', 'success');
+            switchTab('documents');
+        }
+
+        function handleAddTask(e) {
+            e.preventDefault();
+            const status = document.getElementById('taskStatus').value;
+            let progress = parseInt(document.getElementById('taskProgress').value, 10) || 0;
+            if (status === 'Hoàn thành') progress = 100;
+
+            const newTask = {
+                id: 'task-' + Date.now(),
+                code: document.getElementById('taskCode').value.trim(),
+                title: document.getElementById('taskTitle').value.trim(),
+                leadUnit: document.getElementById('taskLeadUnit').value.trim(),
+                supportUnit: document.getElementById('taskSupportUnit').value.trim(),
+                deadline: document.getElementById('taskDeadline').value,
+                status,
+                progress
+            };
+
+            tasks.unshift(newTask);
+            document.getElementById('addTaskForm').reset();
+            document.getElementById('taskDeadline').value = new Date().toISOString().split('T')[0];
+
+            updateAllViews();
+            showToast('Đã thêm nhiệm vụ mới thành công!', 'success');
+            switchTab('tasks');
+        }
+
+        function toggleTaskDone(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            if (task.status === 'Hoàn thành') {
+                task.status = 'Đang thực hiện';
+                task.progress = 70;
+            } else {
+                task.status = 'Hoàn thành';
+                task.progress = 100;
+            }
+            updateAllViews();
+            showToast(`Đã cập nhật trạng thái nhiệm vụ ${task.code}.`, 'success');
+        }
+
+        function confirmDelete(type, id) {
+            const msgEl = document.getElementById('confirmMessage');
+            const actionBtn = document.getElementById('confirmActionBtn');
+
+            msgEl.textContent = type === 'doc'
+                ? 'Bạn có chắc chắn muốn xóa tài liệu này khỏi Cẩm nang số không?'
+                : 'Bạn có chắc chắn muốn xóa nhiệm vụ này khỏi danh sách không?';
+
+            actionBtn.onclick = () => {
+                if (type === 'doc') {
+                    documents = documents.filter(d => d.id !== id);
+                    showToast('Đã xóa tài liệu.', 'info');
+                } else {
+                    tasks = tasks.filter(t => t.id !== id);
+                    showToast('Đã xóa nhiệm vụ.', 'info');
+                }
+                closeModal('confirmModal');
+                updateAllViews();
+            };
+
+            openModal('confirmModal');
+        }
+
+        // ==========================================
+        // 7. TẠO MÃ QR & SAO CHÉP ĐƯỜNG DẪN
+        // ==========================================
+        function openQrModal(mode, docId = null) {
+            const baseUrl = window.location.href.split('#')[0];
+            let targetUrl = baseUrl;
+            let title = 'Cẩm nang số Nghị quyết 57-NQ/TW';
+
+            if (mode === 'doc' && docId) {
+                const doc = documents.find(d => d.id === docId);
+                if (doc) {
+                    targetUrl = `${baseUrl}#doc=${doc.id}`;
+                    title = `${doc.number} - ${doc.title}`;
+                }
+            }
+
+            document.getElementById('qrModalTitle').textContent = title;
+            document.getElementById('qrUrlInput').value = targetUrl;
+
+            const container = document.getElementById('qrcodeContainer');
+            container.innerHTML = '';
+            try {
+                new QRCode(container, {
+                    text: targetUrl,
+                    width: 200,
+                    height: 200,
+                    colorDark: '#7f1d1d',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (err) {
+                container.innerHTML = '<p class="text-xs text-red-600">Không thể tạo mã QR.</p>';
+            }
+
+            openModal('qrModal');
+        }
+
+        function copyShareUrl() {
+            const input = document.getElementById('qrUrlInput');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép đường dẫn truy cập!', 'success');
+            } catch (err) {
+                showToast('Không thể sao chép tự động, vui lòng bôi đen đường dẫn.', 'info');
+            }
+        }
+
+        function downloadQrImage() {
+            const canvas = document.querySelector('#qrcodeContainer canvas');
+            if (!canvas) {
+                showToast('Đang tạo ảnh QR, vui lòng thử lại sau giây lát.', 'info');
+                return;
+            }
+            const link = document.createElement('a');
+            link.download = 'Ma_QR_Cam_Nang_So_NQ57.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Đã tải xuống ảnh mã QR!', 'success');
+        }
+
+        // ==========================================
+        // 8. TIỆN ÍCH HỖ TRỢ (MODAL, TOAST, FORMAT)
+        // ==========================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-emerald-700' : 'bg-slate-800';
+            toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<span>${type === 'success' ? '✓' : 'ℹ'}</span><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'Hoàn thành') {
+                return `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">✓ Hoàn thành</span>`;
+            }
+            if (status === 'Sắp đến hạn') {
+                return `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold">! Sắp đến hạn</span>`;
+            }
+            return `<span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold">● Đang thực hiện</span>`;
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : dateStr;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
